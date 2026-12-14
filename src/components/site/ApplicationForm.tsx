@@ -34,11 +34,13 @@ const empty: Fields = {
 };
 
 /**
- * Careers application form. Posts to Web3Forms from the browser once business.formKeys.careers
- * is set (a second form in JDE's Web3Forms account, delivering to cv@). CVs are emailed separately.
- * Until the key is set, Send explains that online applications aren't switched on and offers a
- * ready-filled email to cv@, so nothing pretends to send.
+ * Careers application form. Posts to Web3Forms from the browser using business.formKeys.careers,
+ * or the enquiry form's key when that's empty. CVs are emailed separately to business.careersEmail.
+ * Until a key is set, Send explains that online applications aren't switched on and offers a
+ * ready-filled email instead, so nothing pretends to send.
  */
+const formKey = () => business.formKeys.careers || business.formKeys.client;
+
 export function ApplicationForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [f, setF] = useState<Fields>(empty);
@@ -117,7 +119,7 @@ export function ApplicationForm() {
       return;
     }
     if (f.botcheck) return;
-    if (!business.formKeys.careers) {
+    if (!formKey()) {
       setStatus("notLive");
       return;
     }
@@ -125,7 +127,7 @@ export function ApplicationForm() {
     setSending(true);
     setStatus("");
     const body: Record<string, string | boolean> = {
-      access_key: business.formKeys.careers,
+      access_key: formKey(),
       subject: `New application: ${f.role} – ${f.name.trim()}`,
       from_name: `${business.name} website`,
       replyto: f.email.trim(),

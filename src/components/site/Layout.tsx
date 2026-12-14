@@ -196,15 +196,17 @@ export function Footer() {
                 <MailIcon className="h-4 w-4 shrink-0" /> {business.email}
               </a>
             </li>
-            <li>
-              <span className="block text-sm text-on-navy-muted">Careers</span>
-              <a
-                href={`mailto:${business.careersEmail}`}
-                className="inline-flex items-center gap-2 break-all text-white hover:underline"
-              >
-                <MailIcon className="h-4 w-4 shrink-0" /> {business.careersEmail}
-              </a>
-            </li>
+            {business.careersEmail !== business.email && (
+              <li>
+                <span className="block text-sm text-on-navy-muted">Careers</span>
+                <a
+                  href={`mailto:${business.careersEmail}`}
+                  className="inline-flex items-center gap-2 break-all text-white hover:underline"
+                >
+                  <MailIcon className="h-4 w-4 shrink-0" /> {business.careersEmail}
+                </a>
+              </li>
+            )}
             {business.social.linkedin && (
               <li>
                 <a

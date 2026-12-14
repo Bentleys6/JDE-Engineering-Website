@@ -26,7 +26,9 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   const emails = [
     { label: "New business", email: business.email },
-    { label: "Careers and CVs", email: business.careersEmail },
+    ...(business.careersEmail !== business.email
+      ? [{ label: "Careers and CVs", email: business.careersEmail }]
+      : []),
   ];
   return (
     <>

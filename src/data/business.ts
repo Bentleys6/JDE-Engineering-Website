@@ -16,8 +16,10 @@ export const business = {
     "Our focus is ensuring that complex electrical and mechanical systems are installed safely, commissioned correctly, and handed over fully operational.",
   // New business enquiries go here (confirmed by JDE).
   email: "info@jdeengineering.com",
-  // Job applications go here (confirmed by JDE).
-  careersEmail: "cv@jdeengineering.com",
+  // Job applications. cv@jdeengineering.com was mentioned by the previous designer but never
+  // confirmed to exist, so applications go to info@ until JDE confirm a careers inbox.
+  // When it's the same as `email`, the separate "Careers" email lines are hidden.
+  careersEmail: "info@jdeengineering.com",
   // Josh Holland's mobile (CEO), added at the agency's request. Shown with his name.
   phoneDisplay: "+44 7490 932 862",
   phoneTel: "+447490932862",
@@ -32,8 +34,9 @@ export const business = {
   // From Cloudflare dashboard > Web Analytics > Add a site. Cookie-free, so no consent needed.
   cloudflareAnalyticsToken: "",
   // Web3Forms access keys (web3forms.com, free), all in JDE's own account:
-  // client = enquiry form (delivers to info@), careers = application form (a second form in the
-  // same account, delivering to cv@), agency = optional copy of enquiries to the agency.
+  // client = enquiry form (delivers to info@). careers = application form; leave empty to use
+  // the client key too (both go to info@), or set it to a second form delivering to a careers
+  // inbox. agency = optional copy of enquiries to the agency.
   // Until a key is set, its form says it isn't switched on and offers a ready-filled email.
   formKeys: { client: "", careers: "", agency: "" },
 };
