@@ -28,3 +28,15 @@ describe("application form", () => {
     expect(application.countryOptions).toContain("United Kingdom");
   });
 });
+
+import { cvProblem } from "@/lib/validation";
+
+describe("CV upload check", () => {
+  it("accepts PDF and Word files up to 5 MB, and rejects anything else", () => {
+    expect(cvProblem({ name: "Jane Smith CV.pdf", size: 400_000 })).toBe("");
+    expect(cvProblem({ name: "cv.DOCX", size: 1_000_000 })).toBe("");
+    expect(cvProblem(null)).not.toBe("");
+    expect(cvProblem({ name: "cv.exe", size: 1000 })).not.toBe("");
+    expect(cvProblem({ name: "cv.pdf", size: 6 * 1024 * 1024 })).not.toBe("");
+  });
+});

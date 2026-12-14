@@ -53,7 +53,10 @@ function Privacy() {
             <h2>How it's sent</h2>
             <p>
               Form submissions are delivered to us by email through Web3Forms, a form-delivery
-              service. CVs are sent to us directly by email.
+              service.{" "}
+              {business.cvUpload
+                ? "CVs uploaded with an application are delivered the same way."
+                : "CVs are sent to us directly by email."}
             </p>
           </div>
           <div>

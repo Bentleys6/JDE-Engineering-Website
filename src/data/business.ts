@@ -39,6 +39,10 @@ export const business = {
   // inbox. agency = optional copy of enquiries to the agency.
   // Until a key is set, its form says it isn't switched on and offers a ready-filled email.
   formKeys: { client: "", careers: "", agency: "" },
+  // CV upload on the application form. Needs Web3Forms Pro (file attachments, up to 5 MB) on the
+  // account whose key the form uses. Leave false until JDE has upgraded: while false, candidates
+  // are asked to email their CV instead.
+  cvUpload: false,
 };
 
 export const pageTitle = (page: string) => `${page} | ${business.name}`;

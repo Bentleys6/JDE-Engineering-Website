@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { business } from "@/data/business";
 import { application } from "@/data/application";
-import { isEmail } from "@/lib/validation";
+import { cvProblem, cvTypes, isEmail } from "@/lib/validation";
 import { getLeadSource } from "@/lib/lead-source";
 import { ArrowIcon, CheckIcon, MailIcon } from "./Icons";
 
@@ -47,6 +47,9 @@ export function ApplicationForm() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"" | "notLive" | "failed" | "sent">("");
+  // CV upload only when JDE's Web3Forms plan supports attachments (business.cvUpload).
+  const uploads = business.cvUpload;
+  const [cv, setCv] = useState<File | null>(null);
   const t = application.fields;
 
   const errors: Record<string, string> = {
@@ -64,6 +67,7 @@ export function ApplicationForm() {
     authorisations: f.authorisations.trim()
       ? ""
       : "Please list your authorisations and qualifications.",
+    cv: uploads ? cvProblem(cv) : "",
   };
   const order = [
     "name",
@@ -74,6 +78,7 @@ export function ApplicationForm() {
     "availability",
     "countries",
     "authorisations",
+    "cv",
   ];
   const err = (k: string) => (touched[k] ? errors[k] : "");
   const set =
@@ -142,15 +147,25 @@ export function ApplicationForm() {
       "Authorisations and qualifications": f.authorisations.trim(),
       LinkedIn: f.linkedin.trim() || "Not given",
       Message: f.message.trim() || "None",
-      CV: `Sent separately to ${business.careersEmail}`,
+      CV: uploads && cv ? "Attached" : `Sent separately to ${business.careersEmail}`,
       ...getLeadSource(),
     };
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+    // With a CV the request goes as multipart form data (Web3Forms Pro attachments); otherwise JSON.
+    let request: RequestInit;
+    if (uploads && cv) {
+      const data = new FormData();
+      for (const [k, v] of Object.entries(body)) data.append(k, String(v));
+      data.append("attachment", cv, cv.name);
+      request = { method: "POST", headers: { Accept: "application/json" }, body: data };
+    } else {
+      request = {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(body),
-      });
+      };
+    }
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", request);
       const data = await res.json().catch(() => null);
       if (data?.success !== true) throw new Error("not sent");
       setStatus("sent");
@@ -174,13 +189,17 @@ export function ApplicationForm() {
           <CheckIcon className="h-5 w-5" />
         </span>
         <h3 className="mt-5 text-2xl">{application.sentTitle}</h3>
-        <p className="mt-3 text-lg text-ink-muted">
-          {application.sentText}{" "}
-          <a href={cvMailto()} className="link-underline text-ink">
-            {business.careersEmail}
-          </a>
-          , with your name in the subject line.
-        </p>
+        {uploads ? (
+          <p className="mt-3 text-lg text-ink-muted">{application.sentWithCvText}</p>
+        ) : (
+          <p className="mt-3 text-lg text-ink-muted">
+            {application.sentText}{" "}
+            <a href={cvMailto()} className="link-underline text-ink">
+              {business.careersEmail}
+            </a>
+            , with your name in the subject line.
+          </p>
+        )}
       </div>
     );
   }
@@ -321,13 +340,38 @@ export function ApplicationForm() {
         onChange={(e) => setF((s) => ({ ...s, botcheck: e.target.checked }))}
       />
 
-      <p className="flex items-center gap-2.5 rounded-lg bg-paper px-4 py-3 text-[0.95rem] text-ink-muted sm:col-span-2">
-        <MailIcon className="h-4 w-4 shrink-0 text-ink" />
-        <span>
-          {application.cvNote} <span className="font-medium text-ink">{business.careersEmail}</span>
-          .
-        </span>
-      </p>
+      {uploads ? (
+        <div className="sm:col-span-2">
+          <label htmlFor={id("cv")} className={label}>
+            {application.cvLabel}
+          </label>
+          <input
+            id={id("cv")}
+            name="cv"
+            type="file"
+            accept={cvTypes.join(",")}
+            onChange={(e) => {
+              setCv(e.target.files?.[0] ?? null);
+              setTouched((x) => ({ ...x, cv: true }));
+            }}
+            aria-invalid={!!err("cv")}
+            aria-describedby={id("cv-hint")}
+            className="mt-2 block w-full rounded-lg border border-dashed border-[#cfd3e0] bg-white px-3.5 py-3 text-base text-ink-muted file:mr-4 file:rounded-md file:border-0 file:bg-navy file:px-4 file:py-2 file:font-medium file:text-white aria-[invalid=true]:border-[#c62828]"
+          />
+          <p id={id("cv-hint")} className="mt-1.5 text-sm text-ink-muted">
+            {application.cvHint}
+          </p>
+          {err("cv") && <p className={errCls}>{err("cv")}</p>}
+        </div>
+      ) : (
+        <p className="flex items-center gap-2.5 rounded-lg bg-paper px-4 py-3 text-[0.95rem] text-ink-muted sm:col-span-2">
+          <MailIcon className="h-4 w-4 shrink-0 text-ink" />
+          <span>
+            {application.cvNote}{" "}
+            <span className="font-medium text-ink">{business.careersEmail}</span>.
+          </span>
+        </p>
+      )}
 
       {(status === "notLive" || status === "failed") && (
         <div

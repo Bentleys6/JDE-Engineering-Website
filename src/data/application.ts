@@ -53,6 +53,10 @@ export const application = {
     },
   },
   cvNote: "After sending, email your CV to",
+  cvLabel: "CV",
+  cvHint: "PDF or Word document, up to 5 MB.",
+  sentWithCvText:
+    "Thank you. We'll be in touch if your experience matches a current or upcoming project.",
   notSentTitle: "Online applications aren't switched on yet",
   notSentText:
     "Your answers are still here. Email them to us with your CV attached and we'll reply as normal.",
