@@ -31,9 +31,29 @@ function Privacy() {
           </div>
           <div>
             <h2>What we collect</h2>
+            <p>The details you enter in our forms:</p>
+            <ul className="mt-2 list-disc space-y-1 pl-6">
+              <li>
+                Project enquiries: your name, company, email, phone (optional), the service and
+                location you're asking about, and your message.
+              </li>
+              <li>
+                Job applications: your name, email, phone, where you're based, the role, your
+                availability, the countries you can work in, your authorisations and qualifications,
+                and optionally your LinkedIn profile and a message.
+              </li>
+            </ul>
+            <p className="mt-3">
+              We also note the page you arrived on and the website that referred you, to understand
+              how people find us. If you email us or send a CV, we receive what you choose to
+              include.
+            </p>
+          </div>
+          <div>
+            <h2>How it's sent</h2>
             <p>
-              This website has no forms and doesn't collect personal data itself. If you email us or
-              send a CV, we receive the details you choose to include.
+              Form submissions are delivered to us by email through Web3Forms, a form-delivery
+              service. CVs are sent to us directly by email.
             </p>
           </div>
           <div>

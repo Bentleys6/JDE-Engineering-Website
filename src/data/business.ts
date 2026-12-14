@@ -31,9 +31,11 @@ export const business = {
   siteUrl: "https://jdeengineering.com",
   // From Cloudflare dashboard > Web Analytics > Add a site. Cookie-free, so no consent needed.
   cloudflareAnalyticsToken: "",
-  // Web3Forms access keys (web3forms.com, free). client = JDE's own account (enquiries to info@),
-  // agency = optional copy to the agency. Until client is set, the form says it isn't switched on.
-  formKeys: { client: "", agency: "" },
+  // Web3Forms access keys (web3forms.com, free), all in JDE's own account:
+  // client = enquiry form (delivers to info@), careers = application form (a second form in the
+  // same account, delivering to cv@), agency = optional copy of enquiries to the agency.
+  // Until a key is set, its form says it isn't switched on and offers a ready-filled email.
+  formKeys: { client: "", careers: "", agency: "" },
 };
 
 export const pageTitle = (page: string) => `${page} | ${business.name}`;

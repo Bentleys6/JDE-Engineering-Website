@@ -17,3 +17,14 @@ describe("enquiry form", () => {
     expect(enquiry.locationOptions.at(-1)).toBe("Other");
   });
 });
+
+import { application } from "@/data/application";
+import { regions } from "@/data/business";
+
+describe("application form", () => {
+  it("offers a role list ending in Other, and every country JDE works in", () => {
+    expect(application.roleOptions.at(-1)).toBe("Other");
+    expect(application.countryOptions).toHaveLength(regions.length);
+    expect(application.countryOptions).toContain("United Kingdom");
+  });
+});
